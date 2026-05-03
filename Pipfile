@@ -5,6 +5,13 @@ name = "pypi"
 
 [packages]
 django = "*"
+django-allauth = "*"
+dj-rest-auth = "*"
+djangorestframework-simplejwt = "*"
+python-dotenv = "*"
+requests = "*"
+cryptography = "*"
+django-cors-headers = "*"
 
 [dev-packages]
 
