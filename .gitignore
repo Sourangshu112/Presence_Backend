@@ -91,3 +91,7 @@ venv.bak/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+*.png
+*.jpg
+test.py

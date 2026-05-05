@@ -13,6 +13,12 @@ requests = "*"
 cryptography = "*"
 django-cors-headers = "*"
 psycopg2-binary = "*"
+dlib = {path = "./dlib-19.22.99-cp310-cp310-win_amd64.whl"}
+face-recognition = "*"
+face-recognition-models = {git = "https://github.com/ageitgey/face_recognition_models"}
+setuptools = "==80.10.2"
+numpy = "==1.24.4"
+opencv-python = "==4.7.0.72"
 
 [dev-packages]
 
