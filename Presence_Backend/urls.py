@@ -23,6 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('trial/', views.trial),
     path("auth/", include('authentication.urls')),
+    path("classroom/", include("classrooms.urls"))
     
 
 ]

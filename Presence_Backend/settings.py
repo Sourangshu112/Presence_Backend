@@ -35,12 +35,14 @@ ALLOWED_HOSTS = [
     '127.0.0.1', 
     '10.0.2.2', 
     '10.195.176.229',
-    '10.195.176.11',  
+    '10.195.176.11',
+    '10.215.120.11' 
 ]
 
 # Application definition
 
 INSTALLED_APPS = [
+    #Modules
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -48,7 +50,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'corsheaders',
-    'authentication',
     'rest_framework',
     'rest_framework.authtoken',
     'dj_rest_auth',
@@ -59,6 +60,9 @@ INSTALLED_APPS = [
     'allauth.socialaccount.providers.google',
     'dj_rest_auth.registration',
 
+    #Custom apps
+    'authentication',
+    'classrooms'
 ]
 
 SITE_ID = 1
@@ -124,9 +128,6 @@ AUTH_USER_MODEL = 'authentication.User'
 
 REST_AUTH = {
     'USE_JWT': True,
-    # 'JWT_AUTH_COOKIE': 'my-app-auth',
-    # 'JWT_AUTH_REFRESH_COOKIE': 'my-refresh-token',
-    # # This line forces Django to return your role!
     'USER_DETAILS_SERIALIZER': 'authentication.serializers.CustomUserDetailsSerializer', 
 }
 
