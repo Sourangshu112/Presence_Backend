@@ -27,4 +27,3 @@ class EnrollmentSerializer(serializers.ModelSerializer):
         model = Enrollment
         fields = ['id', 'classroom', 'classroom_name','color_code','teacher_name', 'student', 'student_name', 'joined_at']
         read_only_fields = ['id', 'joined_at', 'student'] 
-        # 'student' is read-only because we assign it from the JWT

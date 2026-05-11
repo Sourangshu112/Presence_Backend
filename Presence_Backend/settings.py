@@ -62,7 +62,9 @@ INSTALLED_APPS = [
 
     #Custom apps
     'authentication',
-    'classrooms'
+    'classrooms',
+    'manage_classroom',
+    'attendance'
 ]
 
 SITE_ID = 1
