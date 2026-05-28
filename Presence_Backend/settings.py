@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+from datetime import timedelta
 
 load_dotenv()
 
@@ -36,7 +37,10 @@ ALLOWED_HOSTS = [
     '10.0.2.2', 
     '10.195.176.229',
     '10.195.176.11',
-    '10.215.120.11' 
+    '10.215.120.11',
+    '10.17.237.11',
+    '10.137.240.11',
+    '10.137.240.201' 
 ]
 
 # Application definition
@@ -53,6 +57,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'dj_rest_auth',
+    'rest_framework_simplejwt',
     'django.contrib.sites',
     'allauth',
     'allauth.account',
@@ -68,14 +73,10 @@ INSTALLED_APPS = [
 ]
 
 SITE_ID = 1
-REST_USE_JWT = True
-JWT_AUTH_COOKIE = 'presence-auth-cookie'
+# REST_USE_JWT = True
+# JWT_AUTH_COOKIE = 'presence-auth-cookie'
 
-REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'dj_rest_auth.jwt_auth.JWTCookieAuthentication',
-    )
-}
+
 WEB_CLIENT_ID = os.getenv('WEB_CLIENT_ID')
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
@@ -126,11 +127,24 @@ CORS_ALLOW_CREDENTIALS = True
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5), 
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),   
+    'ROTATE_REFRESH_TOKENS': True, 
+}
+
 AUTH_USER_MODEL = 'authentication.User'
 
 REST_AUTH = {
     'USE_JWT': True,
+    'JWT_AUTH_HTTPONLY': False,
     'USER_DETAILS_SERIALIZER': 'authentication.serializers.CustomUserDetailsSerializer', 
+}
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    )
 }
 
 

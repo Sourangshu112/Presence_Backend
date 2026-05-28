@@ -25,6 +25,5 @@ urlpatterns = [
     path("auth/", include('authentication.urls')),
     path("classroom/", include("classrooms.urls")),
     path("classroom_data/", include("manage_classroom.urls")),
-    
-
+    path("attendance/", include("attendance.urls")),
 ]
