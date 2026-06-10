@@ -8,7 +8,7 @@ from rest_framework.response import Response
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework import status
 
-from external_process.face_processing import register_new_face
+from utils.face_processing import register_new_face
 
 #Google Login
 class GoogleLogin(SocialLoginView):

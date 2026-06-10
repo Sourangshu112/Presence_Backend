@@ -23,7 +23,9 @@ class EnrollmentSerializer(serializers.ModelSerializer):
     color_code = serializers.CharField(source='classroom.color_code', read_only=True)
     teacher_name = serializers.CharField(source='classroom.teacher.name', read_only=True)
 
+    join_code = serializers.CharField(source='classroom.join_code', read_only=True)
+
     class Meta:
         model = Enrollment
-        fields = ['id', 'classroom', 'classroom_name','color_code','teacher_name', 'student', 'student_name', 'joined_at']
+        fields = ['id', 'classroom', 'classroom_name','color_code','teacher_name', 'student', 'student_name', 'joined_at', 'join_code']
         read_only_fields = ['id', 'joined_at', 'student'] 

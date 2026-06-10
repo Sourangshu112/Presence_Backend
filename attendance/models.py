@@ -1,6 +1,7 @@
 import uuid
 from django.db import models
 from django.conf import settings
+from django.utils import timezone
 
 # Importing the Classroom model from your core app
 from classrooms.models import Classroom
@@ -15,6 +16,8 @@ class AttendanceSession(models.Model):
     is_active = models.BooleanField(default=True)
     
     session_date = models.DateTimeField(auto_now_add=True)
+
+    last_heartbeat = models.DateTimeField(default=timezone.now)
 
     def __str__(self):
         # Displays like: "Analog Electronics - 2026-05-11"

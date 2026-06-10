@@ -89,6 +89,7 @@ def create_announcement(request, class_id):
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def classroom_roster(request, class_id):
+    
     # 1. Fetch the classroom
     classroom = get_object_or_404(Classroom, id=class_id)
     user = request.user
@@ -111,7 +112,7 @@ def classroom_roster(request, class_id):
     students_list = []
     for enrollment in enrollments:
         students_list.append({
-            "enrollment_id": str(enrollment.id), # The ID needed if you want to 'kick' or 'drop' a student
+            "enrollment_id": str(enrollment.id),
             "student_id": str(enrollment.student.id),
             "name": enrollment.student.name,
             "email": enrollment.student.email,
