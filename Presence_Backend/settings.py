@@ -29,23 +29,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
+
+HOST = os.getenv('ALLOWED_HOST')
 
 ALLOWED_HOSTS = [
-    'localhost', 
-    '127.0.0.1', 
-    '10.0.2.2', 
-    '10.195.176.229',
-    '10.195.176.11',
-    '10.215.120.11',
-    '10.17.237.11',
-    '10.137.240.11',
-    '10.137.240.201',
-    '10.145.170.49',
-    '10.145.170.11',
-    '10.250.179.11',
-    '10.250.179.124',
-    '10.250.179.243'
+    HOST
 ]
 
 # Application definition
