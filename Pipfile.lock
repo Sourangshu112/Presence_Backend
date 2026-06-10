@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "53be0e6434fa4c3b9a0964e71f54f14374c044b5ef126270759f40df61970925"
+            "sha256": "08be70f89bcc10a2ddd553d97e205a2095de3ad3e77e19664a476f624d75d396"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -260,11 +260,11 @@
         },
         "click": {
             "hashes": [
-                "sha256:398329ad4837b2ff7cbe1dd166a4c0f8900c3ca3a218de04466f38f6497f18a2",
-                "sha256:a2bf429bb3033c89fa4936ffb35d5cb471e3719e1f3c8a7c3fff0b8314305613"
+                "sha256:482be17c6991b8c19c5429a1e995d9b0efdbb63172824c41f99965dc0ade8ec2",
+                "sha256:918b5633eddf6b41c32d4f454bf0de810065c74e3f7dbf8ee5452f8be88d3e96"
             ],
             "markers": "python_version >= '3.10'",
-            "version": "==8.3.3"
+            "version": "==8.4.1"
         },
         "colorama": {
             "hashes": [
@@ -551,6 +551,7 @@
                 "sha256:fb043ee2f06b41473269765c2feae53fc2e2fbf96e5e22ca94fb5ad677856f06",
                 "sha256:fc3d34d4a8fbec3e88a79b92e5465e0f9b842b628675850d860b8bd300b159f5"
             ],
+            "index": "pypi",
             "markers": "python_version >= '3.10'",
             "version": "==12.2.0"
         },

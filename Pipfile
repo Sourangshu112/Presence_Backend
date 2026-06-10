@@ -19,6 +19,7 @@ face-recognition-models = {git = "https://github.com/ageitgey/face_recognition_m
 setuptools = "==80.10.2"
 numpy = "==1.24.4"
 opencv-python = "==4.7.0.72"
+pillow = "*"
 
 [dev-packages]
 

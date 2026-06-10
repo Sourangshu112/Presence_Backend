@@ -1,8 +1,14 @@
 import face_recognition
 import numpy as np
+from PIL import Image, ImageOps
 
 def register_new_face(uploaded_file):
-    image = face_recognition.load_image_file(uploaded_file)
+    try:
+        img = Image.open(uploaded_file)
+        img = ImageOps.exif_transpose(img)
+        image = np.array(img.convert("RGB"))
+    except Exception as e:
+        return {"status": "error", "message": f"Invalid image file. Details: {str(e)}"}
     face_encodings = face_recognition.face_encodings(image)
     if len(face_encodings) == 0:
         return {"status": "error", "message": "No face found in the image."}
@@ -17,14 +23,24 @@ def register_new_face(uploaded_file):
 
 
 def verify_face(uploaded_file, stored_encoding_list):
-    image = face_recognition.load_image_file(uploaded_file)
-    incoming_encodings = face_recognition.face_encodings(image)
-    if len(incoming_encodings) == 0:
-        return {"status": "error", "message": "No face detected in the frame."}
-    incoming_encoding = incoming_encodings[0]
-    stored_encoding = np.array(stored_encoding_list)
-    matches = face_recognition.compare_faces([stored_encoding], incoming_encoding, tolerance=0.5)   
-    if matches[0]:
-        return True
-    else:
+    try:
+        # 1. Correct the mobile orientation bug using Pillow
+        img = Image.open(uploaded_file)
+        img = ImageOps.exif_transpose(img)
+        image_array = np.array(img.convert("RGB"))
+        incoming_encodings = face_recognition.face_encodings(image_array)
+        if not incoming_encodings:
+            return False
+        stored_encoding = np.array(stored_encoding_list)
+        for incoming_encoding in incoming_encodings:
+            matches = face_recognition.compare_faces([stored_encoding], incoming_encoding, tolerance=0.5)
+            if matches[0]:
+                return True  # Match found    
+        return False  # No matching face found in the image
+    except Exception:
         return False
+    
+
+if __name__ == "__main__":
+    result = register_new_face("image1.jpg")
+    print(result)
